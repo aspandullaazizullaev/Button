@@ -1,0 +1,108 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background-color: #000; 
+            height: 100vh; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            font-family: 'Inter', -apple-system, sans-serif;
+        }
+
+        .loader-container {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* The Spinner Container */
+        .spinner {
+            position: relative;
+            width: 50px;
+            height: 50px;
+        }
+
+        /* Individual Bars */
+        .bar {
+            position: absolute;
+            width: 4px;
+            height: 12px;
+            background: #fff;
+            left: 50%;
+            top: 0;
+            margin-left: -2px; /* Centers the bar */
+            border-radius: 2px;
+            transform-origin: 2px 25px; /* CRITICAL: Rotates around center of spinner */
+            opacity: 0.1;
+            animation: fade 1.2s linear infinite;
+        }
+
+        /* Positions and Delays */
+        .bar:nth-child(1)  { transform: rotate(0deg);   animation-delay: 0s; }
+        .bar:nth-child(2)  { transform: rotate(30deg);  animation-delay: -1.1s; }
+        .bar:nth-child(3)  { transform: rotate(60deg);  animation-delay: -1s; }
+        .bar:nth-child(4)  { transform: rotate(90deg);  animation-delay: -0.9s; }
+        .bar:nth-child(5)  { transform: rotate(120deg); animation-delay: -0.8s; }
+        .bar:nth-child(6)  { transform: rotate(150deg); animation-delay: -0.7s; }
+        .bar:nth-child(7)  { transform: rotate(180deg); animation-delay: -0.6s; }
+        .bar:nth-child(8)  { transform: rotate(210deg); animation-delay: -0.5s; }
+        .bar:nth-child(9)  { transform: rotate(240deg); animation-delay: -0.4s; }
+        .bar:nth-child(10) { transform: rotate(270deg); animation-delay: -0.3s; }
+        .bar:nth-child(11) { transform: rotate(300deg); animation-delay: -0.2s; }
+        .bar:nth-child(12) { transform: rotate(330deg); animation-delay: -0.1s; }
+
+        @keyframes fade {
+            from { opacity: 1; }
+            to { opacity: 0.1; }
+        }
+
+        /* Percentage Text */
+        #counter {
+            margin-top: 20px;
+            color: #fff;
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: -1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="loader-container">
+        <div class="spinner">
+            <!-- 12 Bars -->
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        </div>
+        <div id="counter">0%</div>
+    </div>
+
+    <script>
+        let percentage = 0;
+        const counterElement = document.getElementById('counter');
+
+        const updateProgress = setInterval(() => {
+            // Speed control: smaller numbers = slower load
+            percentage += Math.floor(Math.random() * 3) + 1; 
+
+            if (percentage >= 100) {
+                percentage = 100;
+                clearInterval(updateProgress);
+                // Optional: add code here to redirect or hide loader
+            }
+            counterElement.innerText = percentage + '%';
+        }, 80);
+    </script>
+</body>
+</html>
+
